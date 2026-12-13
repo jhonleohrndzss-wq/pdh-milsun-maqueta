@@ -4,221 +4,357 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>PDH Milsun Import · Perfumes (maqueta)</title>
-<link rel="icon" href="img/logo.jpg">
+<meta name="theme-color" content="#0b0c0e">
+<title>PDH Milsun Import · Perfumes en La Merced</title>
+<link rel="icon" href="img/logo.webp">
+<link rel="preload" as="font" type="font/woff2" href="fonts/serif.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/sans.woff2" crossorigin>
+<link rel="preload" as="image" href="img/h-khamrah.webp">
 <style>
-:root{--bg:#0d0f12;--card:#171a20;--line:#2a2f38;--txt:#f2efe8;--mut:#9aa0aa;--gold:#d9b25f;--ice:#7fb3d5}
+@font-face{font-family:Titulo;src:url(fonts/serif.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Texto;src:url(fonts/sans.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--bg:#0b0c0e;--sup:#141519;--line:#2a2b31;--txt:#f3eee4;--mut:#a29d93;--oro:#d8b56a;--vit:#efe9dd;--out:cubic-bezier(.2,.7,.2,1)}
 *{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--txt);font:15px/1.5 system-ui,Segoe UI,sans-serif}
-.wrap{max-width:1100px;margin:auto;padding:0 18px}
-.bar{background:var(--gold);color:#1a1408;text-align:center;font-weight:600;font-size:13px;padding:7px 10px}
-header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-header .wrap{display:flex;align-items:center;gap:14px;height:68px}
-header img{width:46px;height:46px;border-radius:50%}
-.marca{font-weight:700;letter-spacing:.08em;margin-right:auto}
-nav a{color:var(--mut);text-decoration:none;margin-right:16px}
-button,.btn{font:inherit;font-weight:600;cursor:pointer;border:1px solid var(--gold);background:var(--gold);color:#1a1408;border-radius:8px;padding:9px 16px;text-decoration:none;display:inline-block}
-.sec{background:transparent;color:var(--gold)}
-h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.15}
-.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:30px;align-items:center;padding:52px 0}
-.hero h1{font-size:clamp(32px,5vw,52px);margin-bottom:14px}
-.hero p{color:var(--mut);margin-bottom:22px;max-width:46ch}
-.hero img{width:100%;border-radius:16px;border:1px solid var(--line)}
-.hero .btn{margin:0 8px 8px 0}
-.tira{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:40px}
-.tira div{border:1px solid var(--line);border-radius:12px;padding:14px;color:var(--mut)}
-.tira b{display:block;color:var(--txt)}
-h2{font-size:30px;margin:10px 0 18px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
-.p{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
-.p img{width:100%;aspect-ratio:1;object-fit:cover;background:#fff}
-.p .i{padding:14px;display:flex;flex-direction:column;flex:1;gap:4px}
-.p small{color:var(--mut)}
-.precio{margin:auto 0 10px;padding-top:6px;font-size:20px;font-weight:700;color:var(--gold)}
-.precio s{font-size:14px;color:var(--mut);font-weight:400;margin-left:8px}
-.pagos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:40px}
-.pagos>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
-.pagos p{color:var(--mut);margin-top:4px}
-footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mut)}
-dialog{margin:0 0 0 auto;height:100%;max-height:100%;width:min(420px,100%);background:var(--card);color:var(--txt);border:0;border-left:1px solid var(--line);padding:20px;overflow:auto}
-dialog::backdrop{background:#000a}
-.fila{display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:10px 0}
-.fila img{width:52px;height:52px;border-radius:8px;object-fit:cover}
-.fila span{flex:1}
-.fila button{padding:2px 10px}
-.total{display:flex;justify-content:space-between;font-size:20px;font-weight:700;margin:14px 0}
-fieldset{border:0;margin:10px 0}
-legend{color:var(--mut);margin-bottom:6px}
-label{display:block;border:1px solid var(--line);border-radius:8px;padding:9px 12px;margin-bottom:6px;cursor:pointer}
-label:has(:checked){border-color:var(--gold)}
-input[type=text],select{width:100%;background:var(--bg);color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:9px;font:inherit;margin-bottom:8px}
-#info{background:var(--bg);border:1px dashed var(--gold);border-radius:8px;padding:10px;margin:8px 0;font-size:14px}
-.ancho{width:100%;margin-top:6px}
-img{max-width:100%}
-#tienda,#pagos{scroll-margin-top:80px}
-.p{transition:transform .35s,border-color .35s,box-shadow .35s,opacity .6s;cursor:default}
-.p:hover{transform:translateY(-6px);border-color:var(--gold);box-shadow:0 14px 30px #0008}
-.foto{overflow:hidden;background:#fff;cursor:pointer;border:0;padding:0;border-radius:0}
-.foto img{display:block;transition:transform .5s}
-.p:hover .foto img{transform:scale(1.06)}
-.notas{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
-.notas em{font-style:normal;font-size:11px;border:1px solid var(--line);border-radius:20px;padding:2px 8px;color:var(--mut)}
-.p .ver{margin-bottom:6px}
-button,.btn{transition:filter .25s,transform .15s}
-button:hover,.btn:hover{filter:brightness(1.12)}
-button:active,.btn:active{transform:scale(.96)}
-button:disabled{opacity:.5;cursor:default}
-#ficha{margin:auto;height:auto;max-height:90vh;width:min(720px,94%);border:1px solid var(--line);border-radius:16px}
-.det{display:grid;grid-template-columns:240px 1fr;gap:20px}
-.det img{width:100%;border-radius:12px;background:#fff}
-.det h3{font:400 24px/1.2 Georgia,serif}
-.det p{color:var(--mut);margin:8px 0}
-.det dt{color:var(--gold);font-weight:600;margin-top:8px}
-dialog[open]{animation:sube .35s ease}
-#carro[open]{animation:entra .35s ease}
-.hero>*{animation:sube .8s ease both}
-.hero>img{animation:sube .8s .2s ease both}
-.oculto{opacity:0;transform:translateY(24px)}
-.ver-ya{animation:none}
-.salta{display:inline-block;animation:salta .4s}
+body{background:var(--bg);color:var(--txt);font:16px/1.55 Texto,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:Titulo,Georgia,serif;font-weight:600;line-height:1.05;text-wrap:balance}
+.wrap{max-width:1180px;margin:auto;padding-left:20px;padding-right:20px}
+:focus-visible{outline:2px solid var(--oro);outline-offset:3px}
+button,.btn{font:500 15px Texto,system-ui,sans-serif;cursor:pointer;min-height:44px;padding:0 22px;border:1px solid var(--oro);border-radius:4px;background:var(--oro);color:#17120a;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .2s var(--out),filter .2s,background-color .2s,color .2s}
+button:hover,.btn:hover{filter:brightness(1.1)}
+button:active,.btn:active{transform:scale(.97)}
+button:disabled{opacity:.45;cursor:default}
+.linea{background:transparent;color:var(--txt);border-color:#4a4740}
+.linea:hover{border-color:var(--oro);color:var(--oro)}
+
+.bar{background:var(--vit);color:#1d1a14;text-align:center;font-size:13px;letter-spacing:.04em;padding:8px 12px}
+header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:12px;height:72px}
+header img{width:48px;height:48px;border-radius:50%}
+.marca{font:600 21px Titulo,Georgia,serif;letter-spacing:.12em;margin-right:auto;white-space:nowrap}
+nav{display:flex;gap:26px;margin-right:18px}
+nav a{color:var(--mut);text-decoration:none;font-size:14px}
+nav a:hover{color:var(--txt)}
+.n{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:11px;background:var(--oro);color:#17120a;font-size:12px}
+
+.hero{display:grid;grid-template-columns:1fr 1.05fr;gap:48px;align-items:center;padding-top:56px;padding-bottom:64px}
+.hero h1{font-size:clamp(44px,6.4vw,78px);letter-spacing:-.01em}
+.hero h1 span{color:var(--oro)}
+.hero p{color:var(--mut);font-size:18px;max-width:42ch;margin:20px 0 30px}
+.acc{display:flex;flex-wrap:wrap;gap:12px}
+.arcos{display:grid;grid-template-columns:1fr 1.35fr 1fr;gap:12px;align-items:end}
+.arco{display:block;background:var(--vit);border:0;padding:28% 8% 10%;border-radius:999px 999px 4px 4px;min-height:0}
+.arco img{mix-blend-mode:multiply;width:100%;height:auto;aspect-ratio:1/2;object-fit:contain;object-position:bottom}
+.arco:hover{transform:translateY(-8px);filter:none}
+
+.datos{border-block:1px solid var(--line)}
+.datos ul{display:grid;grid-template-columns:repeat(3,1fr);list-style:none}
+.datos li{padding:22px 24px;border-left:1px solid var(--line);color:var(--mut);font-size:14px}
+.datos li:first-child{border:0;padding-left:0}
+.datos b{display:block;color:var(--txt);font-size:16px;font-weight:500}
+
+section h2{font-size:clamp(34px,4.5vw,52px)}
+#tienda{padding-top:72px;scroll-margin-top:60px}
+.sub{color:var(--mut);margin-top:6px}
+.filtros{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:28px 0}
+.chip{min-height:44px;padding:0 18px;background:transparent;color:var(--mut);border-color:var(--line);border-radius:999px}
+.chip[aria-pressed=true]{background:var(--vit);border-color:var(--vit);color:#17120a}
+input,select{font:400 15px Texto,system-ui,sans-serif;background:var(--sup);color:var(--txt);border:1px solid var(--line);border-radius:4px;min-height:44px;padding:0 14px;width:100%}
+.filtros input{width:220px;margin-left:auto}
+.filtros select{width:200px}
+
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:36px 18px}
+.p{display:flex;flex-direction:column;min-width:0}
+.foto{display:block;position:relative;background:var(--vit);border:0;border-radius:4px;padding:0;overflow:hidden;aspect-ratio:4/5;width:100%}
+.foto:hover{filter:none}
+.foto img{width:100%;height:100%;object-fit:contain;padding:8%;mix-blend-mode:multiply;transition:transform .7s var(--out)}
+.p:hover .foto img{transform:scale(1.07)}
+.desc{position:absolute;left:10px;top:10px;background:#17120a;color:var(--vit);font-size:12px;padding:3px 9px;border-radius:2px}
+.ver{position:absolute;inset:auto 10px 10px;background:#17120ae8;color:var(--vit);font-size:13px;padding:9px;border-radius:2px;opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s var(--out)}
+.p:hover .ver,.foto:focus-visible .ver{opacity:1;transform:none}
+.p h3{font-size:22px;margin-top:14px}
+.p small{color:var(--mut);font-size:13px}
+.notas{color:var(--mut);font-size:13px;margin-top:2px}
+.precio{font-size:21px;font-weight:500;color:var(--oro);margin-top:auto;padding:10px 0 12px}
+.precio s{font-size:14px;color:var(--mut);font-weight:300;margin-left:8px}
+.vacio{grid-column:1/-1;text-align:center;color:var(--mut);padding:40px 0}
+
+#comprar{padding-top:96px;scroll-margin-top:40px}
+.pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:32px;list-style:none;counter-reset:p}
+.pasos li{counter-increment:p;border-top:1px solid var(--line);padding-top:18px;color:var(--mut)}
+.pasos li::before{content:counter(p);font:600 44px Titulo,serif;color:var(--oro);display:block;line-height:1}
+.pasos b{display:block;color:var(--txt);font-weight:500;font-size:18px;margin:8px 0 2px}
+#pagos{padding-top:96px;scroll-margin-top:40px}
+.pagos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+.pagos>div{background:var(--sup);border:1px solid var(--line);border-radius:4px;padding:24px}
+.pagos b{font:600 24px Titulo,serif;display:block;margin-bottom:10px}
+.pagos p{color:var(--mut);line-height:2}
+.cierre{margin-top:96px;background:var(--vit);color:#1d1a14;text-align:center;padding:64px 0}
+.cierre h2{font-size:clamp(34px,4.5vw,52px);margin-bottom:10px}
+.cierre p{color:#5b554a;margin-bottom:24px}
+.cierre .btn{background:#17120a;border-color:#17120a;color:var(--vit)}
+footer{padding:32px 0 96px;color:var(--mut);font-size:14px}
+
+dialog{background:var(--sup);color:var(--txt);border:1px solid var(--line);overscroll-behavior:contain}
+dialog::backdrop{background:#000c}
+dialog[open]{animation:sube .4s var(--out)}
+body:has(dialog[open]){overflow:hidden}
+.cab{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.cab h2{font-size:34px}
+.x{background:transparent;border-color:var(--line);color:var(--txt);padding:0 14px}
+#carro{margin:0 0 0 auto;height:100%;height:100dvh;max-height:none;width:min(440px,100%);max-width:100%;padding:22px;border-width:0 0 0 1px;overflow:auto}
+#carro[open]{animation:entra .4s var(--out)}
+.fila{display:flex;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding:12px 0}
+.fila img{width:60px;height:60px;object-fit:contain;background:var(--vit);border-radius:4px}
+.fila>span{flex:1;font-size:14px;line-height:1.35}
+.fila small{color:var(--mut)}
+.fila button{min-height:36px;width:36px;padding:0}
+.total{display:flex;justify-content:space-between;font-size:22px;font-weight:500;margin:18px 0}
+fieldset{border:0;margin:14px 0}
+legend{color:var(--mut);margin-bottom:8px;font-size:14px}
+fieldset input,fieldset select{margin-bottom:8px}
+.op{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:4px;padding:11px 14px;margin-bottom:8px;cursor:pointer}
+.op:has(:checked){border-color:var(--oro);background:#d8b56a14}
+.op input{width:auto;min-height:0;margin:0;accent-color:var(--oro)}
+#info{color:var(--mut);font-size:14px;margin:10px 0}
+.ancho{width:100%}
+#ficha{margin:auto;width:min(860px,94%);max-height:90dvh;border-radius:6px;overflow:auto}
+.det{display:grid;grid-template-columns:1fr 1.1fr}
+.det .vitrina{background:var(--vit);display:grid;place-items:center;padding:24px}
+.det .vitrina img{mix-blend-mode:multiply}
+.det .txt{padding:28px}
+.det h3{font-size:34px;padding-right:70px}
+.det p{color:var(--mut);margin:12px 0}
+.det dt{color:var(--oro);font-size:12px;letter-spacing:.08em;text-transform:uppercase;border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+#cerrarF{position:absolute;right:12px;top:12px;z-index:2;background:var(--sup)}
+
+#aviso{position:fixed;left:50%;bottom:24px;z-index:20;transform:translate(-50%,160%);visibility:hidden;background:var(--vit);color:#17120a;border-radius:4px;padding:8px 8px 8px 18px;display:flex;gap:16px;align-items:center;width:max-content;max-width:calc(100% - 24px);font-size:14px;box-shadow:0 12px 40px #0009;transition:transform .4s var(--out),visibility .4s}
+#aviso.si{transform:translate(-50%,0);visibility:visible}
+#aviso button{background:#17120a;border-color:#17120a;color:var(--vit);min-height:36px;flex:none}
+.movil{display:none}
+
+.oculto{opacity:0;transform:translateY(28px)}
+.hero>*{animation:sube .9s var(--out) both}
+.hero>.arcos{animation-delay:.12s}
+.salta{animation:salta .4s}
 @keyframes sube{from{opacity:0;transform:translateY(24px)}}
 @keyframes entra{from{transform:translateX(100%)}}
-@keyframes salta{50%{transform:scale(1.6)}}
+@keyframes salta{50%{transform:scale(1.45)}}
+
+@media(max-width:1000px){.grid{grid-template-columns:repeat(3,1fr)}.hero{grid-template-columns:1fr;gap:36px;padding-top:36px}.arcos{max-width:560px;width:100%;margin:auto}}
+@media(max-width:720px){
+ nav{display:none}
+ .grid{grid-template-columns:1fr 1fr;gap:28px 12px}
+ .datos ul,.pasos,.pagos{grid-template-columns:1fr}
+ .datos li{border:0;border-top:1px solid var(--line);padding:14px 0}.datos li:first-child{border:0}
+ .filtros input,.filtros select{width:100%;margin:0}
+ .p h3{font-size:18px}.precio{font-size:18px}.notas,.ver{display:none}
+ .p button[data-add]{padding:0 8px;font-size:14px}
+ .det{grid-template-columns:1fr}.det .vitrina img{max-height:240px}.det .txt{padding:20px}
+ .movil{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:9;justify-content:space-between;box-shadow:0 10px 30px #000a}
+ #aviso{bottom:70px}
+}
+@media(max-width:400px){header .wrap{gap:8px}header img{width:40px;height:40px}.marca{font-size:17px}header .linea{padding:0 12px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-@media(max-width:480px){.wrap{padding:0 12px}.marca{font-size:13px}.hero{padding:28px 0;gap:18px}.det{grid-template-columns:1fr}.det img{max-width:220px;margin:auto}.p b{font-size:13px}.p button{font-size:13px}.notas{display:none}.precio{font-size:17px}}
-@media(max-width:760px){.hero,.tira,.pagos{grid-template-columns:1fr}nav{display:none}.grid{grid-template-columns:1fr 1fr;gap:10px}.p .i{padding:10px}.p button{padding:8px}}
 </style>
 </head>
 <body>
 <div class="bar">Envío a provincia · Yape · Transferencia</div>
 <header><div class="wrap">
-  <img src="img/logo.jpg" alt="Logo PDH Milsun Import">
+  <img src="img/logo.webp" alt="" width="48" height="48">
   <span class="marca">PDH MILSUN</span>
-  <nav><a href="#tienda">Tienda</a><a href="#pagos">Pagos y envíos</a></nav>
-  <button class="sec" id="abrir">Carrito (<span id="n">0</span>)</button>
+  <nav><a href="#tienda">Tienda</a><a href="#comprar">Cómo comprar</a><a href="#pagos">Pagos y envíos</a></nav>
+  <button class="linea" data-carro>Carrito <span class="n">0</span></button>
 </div></header>
 
-<main class="wrap">
-  <section class="hero">
-    <div>
-      <h1>Perfumes árabes y de diseñador en la Selva Central</h1>
-      <p>Estamos en La Merced, Chanchamayo. Hacemos envíos a provincia. Paga con Yape, transferencia o tarjeta.</p>
-      <a class="btn" href="#tienda">Ver perfumes</a>
-      <a class="btn sec" href="https://wa.me/51919044772" target="_blank" rel="noopener">WhatsApp 919 044 772</a>
+<main>
+<div class="wrap hero">
+  <div>
+    <h1>Tu próximo perfume, <span>desde la Selva Central</span></h1>
+    <p>Perfumes árabes y de diseñador en La Merced, Chanchamayo. Enviamos a provincia.</p>
+    <div class="acc">
+      <a class="btn" href="#tienda">Ver los perfumes</a>
+      <a class="btn linea" href="https://wa.me/51919044772" target="_blank" rel="noopener">Escribir por WhatsApp</a>
     </div>
-    <img src="img/khamrah.jpg" alt="Lattafa Khamrah con su caja">
-  </section>
-
-  <div class="tira">
-    <div><b>Envío a provincia</b>Coordinamos la agencia por WhatsApp</div>
-    <div><b>Yape y transferencia</b>Envía tu comprobante y despachamos</div>
-    <div><b>Pago con tarjeta</b>Pasarela de pago en línea</div>
   </div>
+  <div class="arcos">
+    <button class="arco" data-ver="9pm" aria-label="Ver Afnan 9 PM"><img src="img/h-9pm.webp" alt="" width="640" height="640"></button>
+    <button class="arco" data-ver="khamrah" aria-label="Ver Lattafa Khamrah"><img src="img/h-khamrah.webp" alt="" width="640" height="640" fetchpriority="high"></button>
+    <button class="arco" data-ver="asad" aria-label="Ver Lattafa Asad Bourbon"><img src="img/h-asad.webp" alt="" width="640" height="640"></button>
+  </div>
+</div>
 
-  <section id="tienda">
-    <h2>Tienda</h2>
-    <div class="grid" id="grid"></div>
-  </section>
+<div class="datos"><ul class="wrap">
+  <li><b>Envío a provincia</b>Coordinamos la agencia por WhatsApp</li>
+  <li><b>Yape y transferencia</b>Envías tu comprobante y despachamos</li>
+  <li><b>Pago con tarjeta</b>Pasarela en línea (demo)</li>
+</ul></div>
 
-  <section id="pagos" style="margin-top:44px">
-    <h2>Pagos y envíos</h2>
-    <div class="pagos">
-      <div><b>Yape</b><p>Número:<br>Titular:</p></div>
-      <div><b>Transferencia</b><p>Banco:<br>Cuenta:<br>CCI:</p></div>
-      <div><b>Envío a provincia</b><p>Agencia:<br>Costo:<br>Plazo:</p></div>
-    </div>
-  </section>
+<section class="wrap" id="tienda">
+  <h2>La colección</h2>
+  <p class="sub">Toca un frasco para ver sus notas.</p>
+  <div class="filtros">
+    <button class="chip" data-f="todos" aria-pressed="true">Todos</button>
+    <button class="chip" data-f="hombre" aria-pressed="false">Hombre</button>
+    <button class="chip" data-f="unisex" aria-pressed="false">Unisex</button>
+    <input id="buscar" type="search" placeholder="Buscar perfume o nota" aria-label="Buscar perfume o nota">
+    <select id="orden" aria-label="Ordenar"><option value="">Destacados</option><option value="1">Precio: menor a mayor</option><option value="-1">Precio: mayor a menor</option></select>
+  </div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section class="wrap" id="comprar">
+  <h2>Cómo comprar</h2>
+  <ol class="pasos">
+    <li><b>Arma tu pedido</b>Agrega al carrito los perfumes que quieras.</li>
+    <li><b>Elige pago y entrega</b>Yape, transferencia o tarjeta. Envío a provincia o recojo en La Merced.</li>
+    <li><b>Confirma por WhatsApp</b>El pedido llega con tu lista y el total.</li>
+  </ol>
+</section>
+
+<section class="wrap" id="pagos">
+  <h2>Pagos y envíos</h2>
+  <div class="pagos">
+    <div><b>Yape</b><p>Número:<br>Titular:</p></div>
+    <div><b>Transferencia</b><p>Banco:<br>Cuenta:<br>CCI:</p></div>
+    <div><b>Envío a provincia</b><p>Agencia:<br>Costo:<br>Plazo:</p></div>
+  </div>
+</section>
+
+<div class="cierre"><div class="wrap">
+  <h2>¿No sabes cuál elegir?</h2>
+  <p>Cuéntanos para quién es y qué aromas le gustan.</p>
+  <a class="btn" href="https://wa.me/51919044772?text=Hola%2C%20quiero%20ayuda%20para%20elegir%20un%20perfume" target="_blank" rel="noopener">Pedir ayuda por WhatsApp</a>
+</div></div>
 </main>
 
-<footer><div class="wrap">PDH Milsun Import · La Merced, Chanchamayo · WhatsApp +51 919 044 772<br><small>Maqueta de demostración: no realiza cobros.</small></div></footer>
+<footer><div class="wrap">PDH Milsun Import · La Merced, Chanchamayo · WhatsApp +51 919 044 772<br>Maqueta de demostración: no realiza cobros.</div></footer>
 
-<dialog id="carro">
-  <div style="display:flex;justify-content:space-between;align-items:center">
-    <h2>Tu pedido</h2><button class="sec" id="cerrar">Cerrar</button>
-  </div>
+<button class="movil" data-carro hidden><span>Ver pedido (<b class="cuenta">0</b>)</span><span class="suma"></span></button>
+<div id="aviso" role="status"><span></span><button data-carro>Ver carrito</button></div>
+
+<dialog id="carro" aria-label="Tu pedido">
+  <div class="cab"><h2>Tu pedido</h2><button class="x" data-cerrar>Cerrar</button></div>
   <div id="items"></div>
-  <div class="total"><span>Total (sin envío)</span><span id="total">S/ 0</span></div>
+  <div class="total"><span>Total sin envío</span><span class="suma"></span></div>
   <form id="form">
     <fieldset><legend>Entrega</legend>
-      <input type="text" name="nombre" placeholder="Nombre" required>
-      <select name="entrega"><option>Envío a provincia</option><option>Recojo en La Merced</option></select>
-      <input type="text" name="ciudad" placeholder="Ciudad de destino">
+      <input name="nombre" placeholder="Tu nombre" aria-label="Tu nombre" autocomplete="name" required>
+      <select name="entrega" aria-label="Tipo de entrega"><option>Envío a provincia</option><option>Recojo en La Merced</option></select>
+      <input name="ciudad" placeholder="Ciudad de destino" aria-label="Ciudad de destino">
     </fieldset>
     <fieldset><legend>Método de pago</legend>
-      <label><input type="radio" name="pago" value="Yape" checked> Yape</label>
-      <label><input type="radio" name="pago" value="Transferencia"> Transferencia bancaria</label>
-      <label><input type="radio" name="pago" value="Tarjeta"> Tarjeta (pasarela)</label>
+      <label class="op"><input type="radio" name="pago" value="Yape" checked> Yape</label>
+      <label class="op"><input type="radio" name="pago" value="Transferencia"> Transferencia bancaria</label>
+      <label class="op"><input type="radio" name="pago" value="Tarjeta"> Tarjeta (pasarela)</label>
     </fieldset>
-    <div id="info"></div>
+    <p id="info" aria-live="polite"></p>
     <button class="ancho" id="pagar"></button>
   </form>
 </dialog>
 
-<dialog id="ficha"><div style="text-align:right"><button class="sec" id="cerrarF">Cerrar</button></div><div class="det" id="det"></div></dialog>
+<dialog id="ficha" aria-label="Ficha del perfume"><button class="x" id="cerrarF" data-cerrar>Cerrar</button><div class="det" id="det"></div></dialog>
 
 <script>
+const P=[
+['mandarin','Armaf Odyssey Mandarin Sky','EDP · hombre · 100 ml',119,159,'hombre'],
+['9pm','Afnan 9 PM','Eau de Parfum · hombre · 100 ml',125,159,'hombre'],
+['asad','Lattafa Asad Bourbon','Eau de Parfum · unisex',125,145,'unisex'],
+['khamrah','Lattafa Khamrah','Eau de Parfum · unisex · 100 ml',125,159,'unisex'],
+['club','Armaf Club de Nuit Intense Man','EDT · hombre · 105 ml',125,159,'hombre'],
+['honor',"Lattafa Bade'e Al Oud Honor & Glory",'Eau de Parfum · unisex',126,165,'unisex'],
+['qahwa','Lattafa Khamrah Qahwa','Eau de Parfum · unisex · 100 ml',127,159,'unisex'],
+['hawas','Rasasi Hawas Ice','Eau de Parfum · hombre · 100 ml',138,180,'hombre']];
 // [familia, salida, corazón, fondo, descripción]. Fuentes: Just My Look y Rasasi Store.
 const F={
 mandarin:['Cítrico gourmand','Mandarina, naranja, azafrán, salvia','Caramelo, haba tonka, caléndula','Ambroxan, cedro, vetiver','Abre con cítricos vivos y baja a un fondo cálido y amaderado. Para día y noche.'],
 '9pm':['Ámbar y vainilla','Bergamota, lavanda, canela, manzana','Muguet, flor de azahar','Ámbar, pachulí, vainilla, haba tonka','Arranca fresco y especiado, y se vuelve dulce y cálido.'],
 asad:['Especiado cálido','Ciruela mirabel, pimienta rosa, lavanda','Nuez moscada, davana, cacao','Vainilla bourbon, vetiver, ámbar','Especias cálidas, flores y dulzor cremoso.'],
-khamrah:['Oriental especiado','Canela, nuez moscada, bergamota','Dátiles, praliné, nardo, mahonial','Vainilla, haba tonka, amberwood, mirra, benjuí, akigalawood','Especias, maderas y vainilla cremosa. Unisex.'],
+khamrah:['Oriental especiado','Canela, nuez moscada, bergamota','Dátiles, praliné, nardo, mahonial','Vainilla, haba tonka, amberwood, mirra, benjuí, akigalawood','Especias, maderas y vainilla cremosa.'],
 club:['Amaderado especiado','Limón, bergamota, piña, manzana, grosella negra','Abedul, rosa, jazmín','Ámbar gris, almizcle, vainilla, pachulí','Cítricos y frutas al inicio, con fondo de almizcle.'],
-honor:['Dulce especiado amaderado','Piña, crème brûlée','Canela, cúrcuma, pimienta negra, benjuí','Vainilla, sándalo, cashmeran, musgo','Dulce, frutal y amaderado. Unisex, para día y noche.'],
+honor:['Dulce especiado amaderado','Piña, crème brûlée','Canela, cúrcuma, pimienta negra, benjuí','Vainilla, sándalo, cashmeran, musgo','Dulce, frutal y amaderado. Para día y noche.'],
 qahwa:['Gourmand de café árabe','Canela, cardamomo, jengibre','Praliné, frutas confitadas, flores blancas','Café, vainilla, haba tonka, benjuí, almizcle','Inspirado en el café árabe recién hecho.'],
 hawas:['Aromático acuático','Manzana, bergamota, limón, anís estrellado','Ciruela, flor de azahar, cardamomo','Musgo, almizcle, madera de deriva, ámbar','Fresco y frutal especiado. Ideal para primavera y verano.']};
-const P=[
-['mandarin','Armaf Odyssey Mandarin Sky','EDP hombre · 100 ml',119,159],
-['9pm','Afnan 9 PM','Eau de Parfum · hombre · 100 ml',125,159],
-['asad','Lattafa Asad Bourbon','Eau de Parfum · unisex',125,145],
-['khamrah','Lattafa Khamrah','Eau de Parfum · unisex · 100 ml',125,159],
-['club','Armaf Club de Nuit Intense Man','EDT · 105 ml',125,159],
-['honor',"Lattafa Bade'e Al Oud Honor & Glory",'Eau de Parfum',126,165],
-['qahwa','Lattafa Khamrah Qahwa','Eau de Parfum · 100 ml',127,159],
-['hawas','Rasasi Hawas Ice','Eau de Parfum · hombre',138,180]];
-const $=id=>document.getElementById(id), car={}, TXT={
+
+const $=id=>document.getElementById(id), $$=s=>[...document.querySelectorAll(s)];
+const busca=id=>P.find(x=>x[0]===id);
+const limpio=t=>t.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
+const TXT={
  Yape:['Yapea y adjunta tu captura por WhatsApp.','Enviar pedido por WhatsApp'],
  Transferencia:['Haz la transferencia y adjunta tu voucher por WhatsApp.','Enviar pedido por WhatsApp'],
  Tarjeta:['Aquí se conecta la pasarela (Culqi, Izipay o Mercado Pago). En esta maqueta no se cobra.','Pagar con tarjeta (demo)']};
-$('grid').innerHTML=P.map(([id,n,d,p,a])=>`<article class="p"><button class="foto" data-ver="${id}" aria-label="Ver ficha de ${n}"><img src="img/${id}.jpg" alt="${n}"></button><div class="i"><b>${n}</b><small>${d}</small><div class="notas">${F[id][1].split(', ').slice(0,3).map(t=>`<em>${t}</em>`).join('')}</div><div class="precio">S/ ${p}<s>S/ ${a}</s></div><button class="sec ver" data-ver="${id}">Ver ficha</button><button data-add="${id}">Agregar al carrito</button></div></article>`).join('');
-const metodo=()=>$('form').pago.value;
+let car={}, genero='todos', reloj;
+try{const g=JSON.parse(localStorage.getItem('pdh'))||{};for(const k in g)if(busca(k)&&g[k]>0)car[k]=g[k]|0}catch{}
+
+$('grid').innerHTML=P.map(([id,n,d,p,a])=>`<article class="p" data-id="${id}"><button class="foto" data-ver="${id}" aria-label="Ver notas de ${n}"><img src="img/${id}.webp" alt="${n}" width="640" height="640" loading="lazy" decoding="async"><span class="desc">−S/ ${a-p}</span><span class="ver">Ver notas</span></button><h3>${n}</h3><small>${d}</small><span class="notas">${F[id][1].split(', ').slice(0,3).join(' · ')}</span><div class="precio">S/ ${p}<s>S/ ${a}</s></div><button class="linea" data-add="${id}">Agregar</button></article>`).join('')+'<p class="vacio" hidden>No hay perfumes con esa búsqueda. Prueba con otra nota.</p>';
+const cartas=$$('.p'), vacio=document.querySelector('.vacio');
+
+function filtra(){
+  const q=limpio($('buscar').value.trim()), o=+$('orden').value, orden=[...cartas];
+  if(o)orden.sort((a,b)=>o*(busca(a.dataset.id)[3]-busca(b.dataset.id)[3]));
+  let hay=0;
+  for(const c of orden){
+    const [id,n,,,,g]=busca(c.dataset.id);
+    c.hidden=!((genero==='todos'||g===genero)&&limpio(n+' '+F[id].join(' ')).includes(q));
+    c.classList.remove('oculto');
+    hay+=!c.hidden;
+    $('grid').append(c);
+  }
+  vacio.hidden=!!hay;$('grid').append(vacio);
+}
 function pinta(){
   const l=P.filter(x=>car[x[0]]);
-  $('items').innerHTML=l.map(([id,n,,p])=>`<div class="fila"><img src="img/${id}.jpg" alt=""><span>${n}<br><small>S/ ${p} × ${car[id]}</small></span><button type="button" class="sec" data-menos="${id}" aria-label="Quitar uno">−</button><button type="button" class="sec" data-add="${id}" aria-label="Agregar uno">+</button></div>`).join('')||'<p>Tu carrito está vacío.</p>';
-  $('total').textContent='S/ '+l.reduce((s,x)=>s+x[3]*car[x[0]],0);
-  $('n').textContent=l.reduce((s,x)=>s+car[x[0]],0);
-  [$('info').textContent,$('pagar').textContent]=TXT[metodo()];
-  $('pagar').disabled=!l.length;
+  $('items').innerHTML=l.map(([id,n,,p])=>`<div class="fila"><img src="img/${id}.webp" alt=""><span>${n}<br><small>S/ ${p} × ${car[id]}</small></span><button class="linea" data-menos="${id}" aria-label="Quitar uno de ${n}">−</button><button class="linea" data-add="${id}" aria-label="Agregar uno de ${n}">+</button></div>`).join('')||'<p>Tu carrito está vacío. Agrega un perfume para continuar.</p>';
+  const total=l.reduce((s,x)=>s+x[3]*car[x[0]],0), n=l.reduce((s,x)=>s+car[x[0]],0);
+  $$('.suma').forEach(e=>e.textContent='S/ '+total);
+  $$('.n,.cuenta').forEach(e=>e.textContent=n);
+  document.querySelector('.movil').hidden=!n;
+  [$('info').textContent,$('pagar').textContent]=TXT[$('form').pago.value];
+  $('pagar').disabled=!n;
+  try{localStorage.setItem('pdh',JSON.stringify(car))}catch{}
 }
 function ficha(id){
-  const [,n,d,p]=P.find(x=>x[0]===id),[fam,s1,s2,s3,txt]=F[id];
-  $('det').innerHTML=`<img src="img/${id}.jpg" alt="${n}"><div><h3>${n}</h3><small>${d}</small><p>${txt}</p><dl><dt>Familia</dt><dd>${fam}</dd><dt>Notas de salida</dt><dd>${s1}</dd><dt>Notas de corazón</dt><dd>${s2}</dd><dt>Notas de fondo</dt><dd>${s3}</dd></dl><div class="precio">S/ ${p}</div><button data-add="${id}">Agregar al carrito</button></div>`;
+  const [,n,d,p,a]=busca(id),[fam,s1,s2,s3,txt]=F[id];
+  $('det').innerHTML=`<div class="vitrina"><img src="img/${id}.webp" alt="${n}" width="640" height="640"></div><div class="txt"><h3>${n}</h3><small>${d} · ${fam}</small><p>${txt}</p><dl><dt>Salida</dt><dd>${s1}</dd><dt>Corazón</dt><dd>${s2}</dd><dt>Fondo</dt><dd>${s3}</dd></dl><div class="precio">S/ ${p}<s>S/ ${a}</s></div><button class="ancho" data-add="${id}">Agregar al carrito</button></div>`;
   $('ficha').showModal();
 }
-$('cerrarF').onclick=()=>$('ficha').close();
+function avisa(t){
+  const a=$('aviso');a.firstElementChild.textContent=t;a.classList.add('si');
+  clearTimeout(reloj);reloj=setTimeout(()=>a.classList.remove('si'),3200);
+}
 document.addEventListener('click',e=>{
   if(e.target.tagName==='DIALOG'){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close();return}
-  const {add,menos,ver}=e.target.closest('button')?.dataset||{};
+  const b=e.target.closest('button');if(!b)return;
+  const {add,menos,ver,f}=b.dataset;
   if(ver)return ficha(ver);
-  if(add){car[add]=(car[add]||0)+1;pinta();$('n').className='';void $('n').offsetWidth;$('n').className='salta';if(!e.target.closest('#carro')){$('ficha').close();$('carro').showModal()}}
+  if(f){genero=f;$$('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));return filtra()}
+  if(b.hasAttribute('data-cerrar'))return b.closest('dialog').close();
+  if(b.hasAttribute('data-carro')){$('aviso').classList.remove('si');return $('carro').showModal()}
+  if(add){
+    car[add]=(car[add]||0)+1;pinta();
+    $$('.n').forEach(x=>{x.classList.remove('salta');void x.offsetWidth;x.classList.add('salta')});
+    if(!$('carro').open){$('ficha').close();avisa(busca(add)[1]+' agregado')}
+  }
   if(menos){if(!--car[menos])delete car[menos];pinta()}
 });
-$('abrir').onclick=()=>$('carro').showModal();
-$('cerrar').onclick=()=>$('carro').close();
+$('buscar').oninput=filtra;
+$('orden').onchange=filtra;
 $('form').onchange=pinta;
 $('form').onsubmit=e=>{
   e.preventDefault();
-  const f=$('form'), m=metodo();
+  const f=$('form'), m=f.pago.value;
   if(m==='Tarjeta'){$('info').textContent='Demo: aquí se abriría el formulario seguro de la pasarela. No se hizo ningún cobro.';return}
   const l=P.filter(x=>car[x[0]]).map(x=>`• ${car[x[0]]} × ${x[1]} (S/ ${x[3]})`).join('\n');
-  const msg=`Hola, soy ${f.nombre.value}. Quiero pedir:\n${l}\nTotal: ${$('total').textContent}\n${f.entrega.value} ${f.ciudad.value}\nPago: ${m}`;
+  const msg=`Hola, soy ${f.nombre.value}. Quiero pedir:\n${l}\nTotal: ${document.querySelector('.suma').textContent}\n${f.entrega.value} ${f.ciudad.value}\nPago: ${m}`;
   window.open('https://wa.me/51919044772?text='+encodeURIComponent(msg),'_blank','noopener');
 };
 pinta();
 if('IntersectionObserver' in window){
-  const io=new IntersectionObserver(v=>v.forEach(x=>{if(x.isIntersecting){x.target.classList.remove('oculto');io.unobserve(x.target)}}),{threshold:.1});
-  document.querySelectorAll('.p,.tira div,.pagos>div').forEach(el=>{el.classList.add('oculto');el.style.transitionProperty='opacity,transform,box-shadow,border-color';el.style.transitionDuration='.6s';io.observe(el)});
+  const io=new IntersectionObserver(v=>v.forEach(x=>{if(x.isIntersecting){x.target.classList.remove('oculto');io.unobserve(x.target)}}),{rootMargin:'0px 0px -5% 0px'});
+  $$('.p,.pasos li,.pagos>div').forEach(el=>{if(el.getBoundingClientRect().top>innerHeight){el.classList.add('oculto');el.style.transition='opacity .6s,transform .6s';io.observe(el)}});
 }
 </script>
 </body>
