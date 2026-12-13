@@ -50,11 +50,6 @@ nav a:hover{color:var(--txt)}
 .arco img{mix-blend-mode:multiply;width:100%;height:auto;aspect-ratio:1/2;object-fit:contain;object-position:bottom}
 .arco:hover{transform:translateY(-8px);filter:none}
 
-.datos{border-block:1px solid var(--line)}
-.datos ul{display:grid;grid-template-columns:repeat(3,1fr);list-style:none}
-.datos li{padding:22px 24px;border-left:1px solid var(--line);color:var(--mut);font-size:14px}
-.datos li:first-child{border:0;padding-left:0}
-.datos b{display:block;color:var(--txt);font-size:16px;font-weight:500}
 
 section h2{font-size:clamp(34px,4.5vw,52px)}
 #tienda{padding-top:72px;scroll-margin-top:60px}
@@ -121,6 +116,35 @@ fieldset input,fieldset select{margin-bottom:8px}
 .op input{width:auto;min-height:0;margin:0;accent-color:var(--oro)}
 #info{color:var(--mut);font-size:14px;margin:10px 0}
 .ancho{width:100%}
+.ruta{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;list-style:none;margin-bottom:18px}
+.ruta li{font-size:12px;color:var(--mut);border-top:3px solid var(--line);padding-top:6px;transition:border-color .3s,color .3s}
+.ruta li.hecho{border-color:var(--oro);color:var(--txt)}
+.paso{animation:sube .35s var(--out)}
+form.paso>input,form.paso>select,.panel input{margin-bottom:10px}
+.botones{display:grid;grid-template-columns:1fr 2fr;gap:10px;margin-top:14px}
+.monto{background:var(--vit);color:#17120a;border-radius:4px;padding:14px 16px;display:grid;margin-bottom:14px}
+.monto b{font:600 38px Titulo,Georgia,serif;line-height:1.1}
+.monto small{color:#5b554a}
+.metodos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.metodos label{position:relative;cursor:pointer;min-width:0}
+.metodos input{position:absolute;opacity:0;width:1px;min-height:0}
+.metodos span{display:grid;place-items:center;min-height:48px;border:1px solid var(--line);border-radius:4px;font-size:14px;text-align:center;transition:border-color .2s,background .2s}
+.metodos :checked+span{border-color:var(--oro);background:#d8b56a1f;color:var(--oro)}
+.metodos :focus-visible+span{outline:2px solid var(--oro);outline-offset:2px}
+.panel{margin:14px 0 0;min-width:0;animation:sube .3s var(--out)}
+.qr{width:170px;height:170px;margin:0 auto 12px;border:2px dashed #4a4740;border-radius:8px;display:grid;place-items:center;color:var(--mut);font-size:13px}
+.dato{color:var(--mut);border-bottom:1px solid var(--line);padding:8px 0;margin-bottom:8px}
+.demo{color:var(--oro);font-size:14px;margin-bottom:10px}
+.tarjeta{background:linear-gradient(135deg,#2a2416,#141519 60%);border:1px solid #d8b56a66;border-radius:12px;padding:20px;display:grid;gap:18px;letter-spacing:.08em;font-size:13px;color:var(--mut)}
+.tarjeta b{font-size:21px;font-weight:500;color:var(--txt)}
+.fin{text-align:center}
+.fin h3{font-size:30px}
+.fin p{color:var(--mut);margin:8px 0 14px}
+.fin .btn,.fin .linea{margin-top:10px}
+.ok{width:64px;height:64px;margin:6px auto 14px;border-radius:50%;background:var(--oro);color:#17120a;display:grid;place-items:center;font-size:32px;animation:salta .6s var(--out)}
+pre{text-align:left;white-space:pre-wrap;font:14px/1.6 Texto,system-ui,sans-serif;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:14px}
+.gira::before{content:"";width:16px;height:16px;border:2px solid #17120a55;border-top-color:#17120a;border-radius:50%;animation:gira .7s linear infinite}
+@keyframes gira{to{transform:rotate(1turn)}}
 #ficha{margin:auto;width:min(860px,94%);max-height:90dvh;border-radius:6px;overflow:auto}
 .det{display:grid;grid-template-columns:1fr 1.1fr}
 .det .vitrina{background:var(--vit);display:grid;place-items:center;padding:24px}
@@ -148,8 +172,7 @@ fieldset input,fieldset select{margin-bottom:8px}
 @media(max-width:720px){
  nav{display:none}
  .grid{grid-template-columns:1fr 1fr;gap:28px 12px}
- .datos ul,.pasos,.pagos{grid-template-columns:1fr}
- .datos li{border:0;border-top:1px solid var(--line);padding:14px 0}.datos li:first-child{border:0}
+ .pasos,.pagos{grid-template-columns:1fr}
  .filtros input,.filtros select{width:100%;margin:0}
  .p h3{font-size:18px}.precio{font-size:18px}.notas,.ver{display:none}
  .p button[data-add]{padding:0 8px;font-size:14px}
@@ -187,12 +210,6 @@ fieldset input,fieldset select{margin-bottom:8px}
   </div>
 </div>
 
-<div class="datos"><ul class="wrap">
-  <li><b>Envío a provincia</b>Coordinamos la agencia por WhatsApp</li>
-  <li><b>Yape y transferencia</b>Envías tu comprobante y despachamos</li>
-  <li><b>Pago con tarjeta</b>Pasarela en línea (demo)</li>
-</ul></div>
-
 <section class="wrap" id="tienda">
   <h2>La colección</h2>
   <p class="sub">Toca un frasco para ver sus notas.</p>
@@ -210,8 +227,8 @@ fieldset input,fieldset select{margin-bottom:8px}
   <h2>Cómo comprar</h2>
   <ol class="pasos">
     <li><b>Arma tu pedido</b>Agrega al carrito los perfumes que quieras.</li>
-    <li><b>Elige pago y entrega</b>Yape, transferencia o tarjeta. Envío a provincia o recojo en La Merced.</li>
-    <li><b>Confirma por WhatsApp</b>El pedido llega con tu lista y el total.</li>
+    <li><b>Elige entrega y pago</b>Yape, transferencia o tarjeta. Envío a provincia o recojo en La Merced.</li>
+    <li><b>Confirma por WhatsApp</b>El pedido llega con tu lista, el total y tu número de operación.</li>
   </ol>
 </section>
 
@@ -237,23 +254,56 @@ fieldset input,fieldset select{margin-bottom:8px}
 <div id="aviso" role="status"><span></span><button data-carro>Ver carrito</button></div>
 
 <dialog id="carro" aria-label="Tu pedido">
-  <div class="cab"><h2>Tu pedido</h2><button class="x" data-cerrar>Cerrar</button></div>
-  <div id="items"></div>
-  <div class="total"><span>Total sin envío</span><span class="suma"></span></div>
-  <form id="form">
-    <fieldset><legend>Entrega</legend>
-      <input name="nombre" placeholder="Tu nombre" aria-label="Tu nombre" autocomplete="name" required>
-      <select name="entrega" aria-label="Tipo de entrega"><option>Envío a provincia</option><option>Recojo en La Merced</option></select>
-      <input name="ciudad" placeholder="Ciudad de destino" aria-label="Ciudad de destino">
-    </fieldset>
-    <fieldset><legend>Método de pago</legend>
-      <label class="op"><input type="radio" name="pago" value="Yape" checked> Yape</label>
-      <label class="op"><input type="radio" name="pago" value="Transferencia"> Transferencia bancaria</label>
-      <label class="op"><input type="radio" name="pago" value="Tarjeta"> Tarjeta (pasarela)</label>
-    </fieldset>
-    <p id="info" aria-live="polite"></p>
-    <button class="ancho" id="pagar"></button>
+  <div class="cab"><h2 id="titulo" tabindex="-1">Tu pedido</h2><button class="x" data-cerrar>Cerrar</button></div>
+  <ol class="ruta"><li>Carrito</li><li>Datos</li><li>Pago</li><li>Listo</li></ol>
+
+  <div class="paso" data-p="1">
+    <div id="items"></div>
+    <div class="total"><span>Total sin envío</span><span class="suma"></span></div>
+    <button class="ancho" id="seguir" data-ir="2">Continuar</button>
+  </div>
+
+  <form class="paso" data-p="2" id="form">
+    <input name="nombre" placeholder="Nombre y apellido" aria-label="Nombre y apellido" autocomplete="name" required>
+    <input name="celular" type="tel" inputmode="numeric" placeholder="Celular (9 dígitos)" aria-label="Celular" autocomplete="tel-national" pattern="9[0-9]{8}" title="9 dígitos, empieza en 9" maxlength="9" required>
+    <select name="entrega" aria-label="Tipo de entrega"><option>Envío a provincia</option><option>Recojo en La Merced</option></select>
+    <input name="ciudad" placeholder="Ciudad de destino" aria-label="Ciudad de destino" required>
+    <div class="botones"><button type="button" class="linea" data-ir="1">Atrás</button><button>Ir a pagar</button></div>
   </form>
+
+  <form class="paso" data-p="3" id="pago">
+    <div class="monto"><span>Total a pagar</span><b class="suma"></b><small id="envio"></small></div>
+    <div class="metodos" role="radiogroup" aria-label="Método de pago">
+      <label><input type="radio" name="metodo" value="Yape" checked><span>Yape</span></label>
+      <label><input type="radio" name="metodo" value="Transferencia"><span>Transferencia</span></label>
+      <label><input type="radio" name="metodo" value="Tarjeta"><span>Tarjeta</span></label>
+    </div>
+
+    <fieldset class="panel" data-m="Yape">
+      <div class="qr">QR de Yape</div>
+      <p class="dato">Número:</p><p class="dato">Titular:</p>
+      <input name="opY" inputmode="numeric" placeholder="N.º de operación" aria-label="Número de operación de Yape" pattern="[0-9]{6,12}" title="Entre 6 y 12 dígitos" required>
+    </fieldset>
+    <fieldset class="panel" data-m="Transferencia">
+      <p class="dato">Banco:</p><p class="dato">Cuenta:</p><p class="dato">CCI:</p>
+      <input name="opT" inputmode="numeric" placeholder="N.º de operación" aria-label="Número de operación de la transferencia" pattern="[0-9]{6,20}" title="Entre 6 y 20 dígitos" required>
+    </fieldset>
+    <fieldset class="panel" data-m="Tarjeta">
+      <p class="demo">Modo de prueba. Son datos de ejemplo: no ingreses tu tarjeta.</p>
+      <div class="tarjeta" aria-label="Tarjeta de prueba"><span>TARJETA DE PRUEBA</span><b>4111 1111 1111 1111</b><span>12/30 · CVV 123</span></div>
+    </fieldset>
+
+    <div class="botones"><button type="button" class="linea" data-ir="2">Atrás</button><button id="pagar"></button></div>
+  </form>
+
+  <div class="paso fin" data-p="4">
+    <div class="ok" aria-hidden="true">✓</div>
+    <h3 id="finT"></h3>
+    <p id="finP"></p>
+    <pre id="recibo"></pre>
+    <a class="btn ancho" id="wa" target="_blank" rel="noopener">Enviar pedido por WhatsApp</a>
+    <button class="linea ancho" id="nuevo">Vaciar carrito y seguir viendo</button>
+  </div>
 </dialog>
 
 <dialog id="ficha" aria-label="Ficha del perfume"><button class="x" id="cerrarF" data-cerrar>Cerrar</button><div class="det" id="det"></div></dialog>
@@ -282,10 +332,6 @@ hawas:['Aromático acuático','Manzana, bergamota, limón, anís estrellado','Ci
 const $=id=>document.getElementById(id), $$=s=>[...document.querySelectorAll(s)];
 const busca=id=>P.find(x=>x[0]===id);
 const limpio=t=>t.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
-const TXT={
- Yape:['Yapea y adjunta tu captura por WhatsApp.','Enviar pedido por WhatsApp'],
- Transferencia:['Haz la transferencia y adjunta tu voucher por WhatsApp.','Enviar pedido por WhatsApp'],
- Tarjeta:['Aquí se conecta la pasarela (Culqi, Izipay o Mercado Pago). En esta maqueta no se cobra.','Pagar con tarjeta (demo)']};
 let car={}, genero='todos', reloj;
 try{const g=JSON.parse(localStorage.getItem('pdh'))||{};for(const k in g)if(busca(k)&&g[k]>0)car[k]=g[k]|0}catch{}
 
@@ -312,8 +358,7 @@ function pinta(){
   $$('.suma').forEach(e=>e.textContent='S/ '+total);
   $$('.n,.cuenta').forEach(e=>e.textContent=n);
   document.querySelector('.movil').hidden=!n;
-  [$('info').textContent,$('pagar').textContent]=TXT[$('form').pago.value];
-  $('pagar').disabled=!n;
+  $('seguir').disabled=!n;
   try{localStorage.setItem('pdh',JSON.stringify(car))}catch{}
 }
 function ficha(id){
@@ -332,25 +377,60 @@ document.addEventListener('click',e=>{
   if(ver)return ficha(ver);
   if(f){genero=f;$$('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));return filtra()}
   if(b.hasAttribute('data-cerrar'))return b.closest('dialog').close();
-  if(b.hasAttribute('data-carro')){$('aviso').classList.remove('si');return $('carro').showModal()}
+  if(b.hasAttribute('data-carro')){$('aviso').classList.remove('si');if(paso===4)ir(1);return $('carro').showModal()}
+  if(b.dataset.ir)return ir(+b.dataset.ir);
   if(add){
     car[add]=(car[add]||0)+1;pinta();
     $$('.n').forEach(x=>{x.classList.remove('salta');void x.offsetWidth;x.classList.add('salta')});
     if(!$('carro').open){$('ficha').close();avisa(busca(add)[1]+' agregado')}
   }
   if(menos){if(!--car[menos])delete car[menos];pinta()}
+  if(add&&paso===4)ir(1);
 });
 $('buscar').oninput=filtra;
 $('orden').onchange=filtra;
-$('form').onchange=pinta;
-$('form').onsubmit=e=>{
-  e.preventDefault();
-  const f=$('form'), m=f.pago.value;
-  if(m==='Tarjeta'){$('info').textContent='Demo: aquí se abriría el formulario seguro de la pasarela. No se hizo ningún cobro.';return}
+let paso=1, espera=0;
+const fp=$('form'), pg=$('pago');
+function ir(n){
+  paso=n;
+  $$('.paso').forEach(x=>x.hidden=+x.dataset.p!==n);
+  $$('.ruta li').forEach((li,i)=>{li.classList.toggle('hecho',i<n);li.toggleAttribute('aria-current',i===n-1)});
+  $('titulo').textContent=['Tu pedido','Tus datos','Pago','Pedido listo'][n-1];
+  $('carro').scrollTop=0;
+  if($('carro').open)$('titulo').focus({preventScroll:true});
+}
+function metodo(){
+  const m=pg.metodo.value;
+  $$('.panel').forEach(x=>{x.hidden=x.disabled=x.dataset.m!==m});
+  $('pagar').textContent={Yape:'Ya yapeé',Transferencia:'Ya transferí',Tarjeta:'Pagar (prueba)'}[m];
+  $('envio').textContent=fp.entrega.value==='Envío a provincia'?'El envío se coordina aparte.':'Recojo en La Merced.';
+}
+function libre(){clearTimeout(espera);const b=$('pagar');b.disabled=false;b.classList.remove('gira');metodo()}
+function termina(){
+  const m=pg.metodo.value, recojo=fp.entrega.value!=='Envío a provincia';
+  const op=m==='Yape'?pg.opY.value:m==='Transferencia'?pg.opT.value:'';
   const l=P.filter(x=>car[x[0]]).map(x=>`• ${car[x[0]]} × ${x[1]} (S/ ${x[3]})`).join('\n');
-  const msg=`Hola, soy ${f.nombre.value}. Quiero pedir:\n${l}\nTotal: ${document.querySelector('.suma').textContent}\n${f.entrega.value} ${f.ciudad.value}\nPago: ${m}`;
-  window.open('https://wa.me/51919044772?text='+encodeURIComponent(msg),'_blank','noopener');
+  const texto=`Pedido PDH-${Date.now().toString().slice(-6)}\n${l}\nTotal: ${document.querySelector('.suma').textContent}\n${fp.entrega.value}${recojo?'':': '+fp.ciudad.value}\n${fp.nombre.value} · ${fp.celular.value}\nPago: ${m}${op?' (operación '+op+')':' (PRUEBA, sin cobro)'}`;
+  $('recibo').textContent=texto;
+  $('finT').textContent=m==='Tarjeta'?'Pago de prueba aprobado':'Falta un paso';
+  $('finP').textContent=m==='Tarjeta'?'Esto es una demostración: no se cobró nada.':'Envía el pedido por WhatsApp y adjunta tu captura para validar el pago.';
+  $('wa').href='https://wa.me/51919044772?text='+encodeURIComponent('Hola, este es mi pedido:\n'+texto);
+  ir(4);
+}
+fp.onsubmit=e=>{e.preventDefault();metodo();ir(3)};
+fp.entrega.onchange=()=>{const r=fp.entrega.value!=='Envío a provincia';fp.ciudad.hidden=fp.ciudad.disabled=r};
+pg.onchange=metodo;
+pg.onsubmit=e=>{
+  e.preventDefault();
+  if(pg.metodo.value!=='Tarjeta')return termina();
+  const b=$('pagar');b.disabled=true;b.classList.add('gira');b.textContent='Procesando';
+  espera=setTimeout(()=>{libre();termina()},1600);
 };
+$('carro').addEventListener('close',libre);
+pg.addEventListener('click',e=>{if(e.target.dataset.ir)libre()});
+$('nuevo').onclick=()=>{car={};pinta();fp.reset();pg.reset();fp.ciudad.hidden=fp.ciudad.disabled=false;ir(1);$('carro').close()};
+metodo();
+ir(1);
 pinta();
 if('IntersectionObserver' in window){
   const io=new IntersectionObserver(v=>v.forEach(x=>{if(x.isIntersecting){x.target.classList.remove('oculto');io.unobserve(x.target)}}),{rootMargin:'0px 0px -5% 0px'});
